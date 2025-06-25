@@ -1,4 +1,4 @@
-package com.webviewapp
+package com.pizzahut
 
 import android.app.Application
 import com.facebook.react.PackageList

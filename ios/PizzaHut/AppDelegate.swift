@@ -24,7 +24,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     window = UIWindow(frame: UIScreen.main.bounds)
 
     factory.startReactNative(
-      withModuleName: "WebViewApp",
+      withModuleName: "PizzaHut",
       in: window,
       launchOptions: launchOptions
     )

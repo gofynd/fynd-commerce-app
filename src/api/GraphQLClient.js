@@ -10,10 +10,6 @@ export class GraphQLClient {
     }
   
     async #executeFetch(query, variables, cookies = {}) {
-        console.log("query",query);
-        console.log("variables",variables);
-        console.log("cookies",cookies);
-        console.log("domain",this.domain);
       const cookieHeader = Object.entries(cookies)
         .map(([k, v]) => `${k}=${encodeURIComponent(v)}`)
         .join('; ');
