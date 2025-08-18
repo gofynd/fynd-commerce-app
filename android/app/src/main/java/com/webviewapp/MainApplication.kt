@@ -1,4 +1,4 @@
-package com.pizzahut
+package com.fyndcommerceapp
 
 import android.app.Application
 import com.facebook.react.PackageList

@@ -1,0 +1,12 @@
+{
+  "extends": "@react-native/typescript-config",
+  "exclude": [
+    "node_modules",
+    "node_modules/react-native-country-codes-picker",
+    "babel.config.js",
+    "metro.config.js",
+    "jest.config.js",
+    "jest.setup.js",
+    "reactron-config.ts"
+  ]
+}

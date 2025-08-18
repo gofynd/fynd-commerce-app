@@ -1,0 +1,1 @@
+npm run test && npm run lint-staged && npm run test:android:prod && npm run test:ios:prod

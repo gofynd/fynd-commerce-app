@@ -1,0 +1,231 @@
+appId: com.fyndcommerceapp
+---
+- launchApp:
+    permissions:
+      camera: allow
+      location: always
+# auth check
+- assertVisible:
+    label: 'Checking intial screen is home screen'
+    text: 'Shop Now'
+- tapOn:
+    label: 'Opening menu'
+    id: 'menu-button'
+- tapOn:
+    label: 'Opening accounts'
+    text: 'Accounts'
+- tapOn:
+    label: 'Submiting Login with OTP without entering mobile number'
+    text: 'GET OTP'
+- assertVisible:
+    label: 'Checking if error is shown'
+    text: 'Invalid Mobile Number'
+- tapOn:
+    label: 'opening mobile input country selector'
+    id: 'mobile-input-flag-button'
+- swipe:
+    label: 'checking if scroll works'
+    start: 50%, 90%
+    end: 50%, 75%
+- tapOn:
+    label: 'checking search country'
+    id: 'text-input-country-filter'
+- inputText: 'China'
+- assertVisible:
+    label: 'checking if china is visible'
+    text: 'China'
+- tapOn:
+    label: 'hiding keyboard'
+    point: 50%,50%
+- tapOn:
+    label: 'changing country to China'
+    id: country-selector-CN
+- tapOn:
+    label: 'opening mobile input country selector'
+    id: mobile-input-flag-button
+- tapOn:
+    label: 'searching for india'
+    id: text-input-country-filter
+- inputText: 'India'
+- tapOn:
+    label: 'hiding keyboard'
+    point: 50%,50%
+- tapOn:
+    label: 'changing country to India'
+    id: country-selector-IN
+- tapOn:
+    label: 'entering mobile number'
+    text: 'Enter mobile number'
+- inputText: ${TEST_MOBILE_NUMBER}
+- assertNotVisible:
+    label: 'checking if error is not shown'
+    text: 'Invalid Mobile Number'
+- tapOn:
+    label: 'opening login with password'
+    point: 31%,8%
+- tapOn:
+    label: 'opening login with password'
+    text: 'LOGIN WITH PASSWORD'
+- tapOn:
+    label: 'Submitting login with password without entering email and password'
+    text: 'LOGIN'
+- assertVisible:
+    label: 'checking username error is shown'
+    text: 'Email or mobile is required'
+- assertVisible:
+    label: 'checking password error is shown'
+    text: 'Password must be at least 8 characters and contain at least 1 letter, 1 number and 1 special character'
+- tapOn:
+    label: 'entering text in email or phone input'
+    text: 'Email or Phone'
+- inputText: ${TEST_USERNAME}
+- assertNotVisible:
+    label: 'checking email and mobile error is not shown'
+    text: 'Email or mobile is required'
+- assertVisible:
+    label: 'checking email error is shown'
+    text: 'Enter a valid email'
+- eraseText:
+    label: 'erasing text in email or phone input'
+- inputText: ${TEST_EMAIL}
+- assertNotVisible:
+    label: 'checking email error is not shown'
+    text: 'Enter a valid email'
+- eraseText:
+    label: 'erasing text in email or phone input'
+- inputText: ${TEST_MOBILE_NUMBER}
+- tapOn:
+    label: 'opening password input'
+    text: 'Password'
+- inputText: ${TEST_PASSWORD}
+- assertNotVisible:
+    label: 'checking password error is not shown'
+    text: 'Password must be at least 8 characters and contain at least 1 letter, 1 number and 1 special character'
+- tapOn:
+    label: 'hiding keyboard'
+    point: 31%,8%
+- tapOn:
+    label: 'submitting login with password'
+    text: 'LOGIN'
+- assertVisible:
+    label: 'checking if home screen is visible'
+    text: 'Shop Now'
+- tapOn:
+    label: 'opening menu'
+    id: 'menu-button'
+- tapOn:
+    label: 'opening accounts'
+    text: 'Accounts'
+- assertVisible:
+    label: 'checking if accounts screen is visible'
+    text: ${TEST_DISPLAY_NAME}
+- tapOn:
+    label: 'going back to home screen'
+    id: back-button
+# section page check
+- tapOn:
+    label: 'opening menu'
+    id: menu-button
+- tapOn:
+    label: 'navigating to section page'
+    text: Section Page
+- tapOn:
+    label: 'opening mobile hotspot'
+    id: hotspot-trigger
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn: mobile hot spot mobile hot spot https://tirathdev.fynd.io/product/mcemyc31_th-14547354
+
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - tapOn:
+          text: mobile hot spot
+          label: 'navigating to hotspot link'
+
+- assertVisible:
+    label: 'checking if product page is open'
+    text: mcemyc31_TH
+
+- tapOn:
+    label: 'going back'
+    id: back-button
+- tapOn:
+    label: 'opening box hotspot'
+    id: hotspot-box-pointer
+- assertVisible:
+    label: 'checking if product is visible'
+    text: mcemyca4_TH
+- tapOn:
+    label: 'going back to section page'
+    id: back-button
+- tapOn:
+    label: 'going to product listing'
+    text: 'Shop now'
+- scrollUntilVisible:
+    label: 'searching for  Vacuum Cleaner'
+    element:
+      text: GNX-MAXPRO Vacuum Cleaner
+      index: 1
+- assertVisible:
+    text: GNX-MAXPRO Vacuum Cleaner
+    index: 1
+
+- tapOn:
+    label: 'clicking on  Vacuum Cleaner'
+    text: GNX-MAXPRO Vacuum Cleaner
+    index: 1
+- assertVisible:
+    label: 'checking of product detail page open'
+    text: BUY NOW
+- tapOn:
+    label: 'going back to product listing'
+    id: back-button
+- tapOn:
+    label: 'going back to section page'
+    id: back-button
+- assertVisible:
+    label: 'checking if on  section page'
+    id: hotspot-trigger
+- tapOn:
+    label: 'going back to home'
+    id: back-button
+- assertVisible:
+    label: 'checking if on  home page'
+    id: menu-button
+
+# testing webview navigation
+- scrollUntilVisible:
+    label: 'searching for VIEW all brand'
+    element:
+      text: VIEW ALL
+- tapOn:
+    label: 'opening all brand'
+    text: VIEW ALL
+- tapOn:
+    label: 'opening Generic'
+    text: Generic
+
+- tapOn:
+    label: 'opening first product'
+    text: Generic
+    index: 1
+- assertVisible:
+    label: 'checking of product detail page open'
+    text: BUY NOW
+
+- tapOn:
+    label: 'going back to product listing'
+    id: back-button
+- tapOn:
+    label: 'going back to brand listing'
+    id: back-button
+- tapOn:
+    label: 'going back to home'
+    id: back-button
+- assertVisible:
+    label: 'checking if on  home page'
+    id: menu-button
