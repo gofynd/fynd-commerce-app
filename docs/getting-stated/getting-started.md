@@ -133,6 +133,9 @@ DOMAIN=your_platform_domain
 
    # Check if Metro bundler is available
    npx react-native start --help
+
+   #Check if the development environment is setup correctly
+   npx @react-native-community/cli doctor
    ```
 
 7. **Start the development server**
@@ -555,13 +558,19 @@ component-name/
 
 3. **Android Build Issues**
 
-   ```bash
-   # Clean Android build
-   cd android && ./gradlew clean && cd ..
+verify your Android development environment setup
 
-   # Clear Android cache
-   cd android && ./gradlew cleanBuildCache && cd ..
-   ```
+```bash
+  npx @react-native-community/cli doctor
+```
+
+```bash
+# Clean Android build
+cd android && ./gradlew clean && cd ..
+
+# Clear Android cache
+cd android && ./gradlew cleanBuildCache && cd ..
+```
 
 4. **Environment Variable Issues**
 
