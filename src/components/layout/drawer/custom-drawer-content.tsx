@@ -13,6 +13,7 @@ import {
   NavigationItem,
   SubNavigation,
 } from '../../../app/types/platform-navigation.type';
+import Logger from '../../../shared/utils/logger';
 
 function CustomDrawerContent({onClose}: {onClose: () => void}) {
   const {fpi} = useFpi();
@@ -35,7 +36,7 @@ function CustomDrawerContent({onClose}: {onClose: () => void}) {
       url: string,
       type: string,
       query?: Record<string, any>,
-      params?: Record<string, any>,
+      _params?: Record<string, any>,
     ) => {
       let typeurl = '/' + type;
 
@@ -48,15 +49,6 @@ function CustomDrawerContent({onClose}: {onClose: () => void}) {
         finalUrl += (finalUrl.includes('?') ? '&' : '?') + queryString;
       }
 
-      console.log(
-        'handleNavigationurl',
-        finalUrl,
-        url,
-        type,
-        typeurl,
-        query,
-        params,
-      );
       navigateToWeb?.('https://' + webSiteDomain + finalUrl);
       setExpandedItems(new Set());
       onClose?.();
@@ -72,7 +64,7 @@ function CustomDrawerContent({onClose}: {onClose: () => void}) {
   // Handle navigation press for any level
   const handleNavigationPress = useCallback(
     (item: Navigation | SubNavigation, path: string[]) => {
-      console.log('handleNavigationPress', item, path);
+      Logger.debug('CustomDrawerContent', 'handleNavigationPress', item, path);
 
       handleNavigation(
         item.action?.page?.url || '',

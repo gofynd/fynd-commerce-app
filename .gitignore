@@ -2,6 +2,7 @@
 #
 .DS_Store
 
+
 # Xcode
 #
 build/
@@ -77,3 +78,7 @@ yarn-error.log
 
 #env
 .env
+
+
+#IDE
+.cursorrules

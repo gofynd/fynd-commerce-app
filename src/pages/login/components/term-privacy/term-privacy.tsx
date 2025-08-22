@@ -5,6 +5,7 @@ import {Text} from '../../../../components/ui';
 import {getTermPrivacyStyles} from './term-privacy.style';
 import {useThemedStyles} from '../../../../shared/hooks/use-themed-styles';
 import {useApplicationConfig} from '../../../../shared/hooks/use-application-config';
+import Logger from '../../../../shared/utils/logger';
 
 /**
  * TermPrivacy component — text-only version
@@ -16,7 +17,7 @@ const TermPrivacy = () => {
 
   const openLink = (url: string) => {
     Linking.openURL(url).catch(err =>
-      console.error('Failed to open URL:', err),
+      Logger.error('TermPrivacy', 'Failed to open URL:', err),
     );
   };
 

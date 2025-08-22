@@ -6,11 +6,12 @@ Welcome to the Fynd Commerce App! This guide will help you understand the core c
 
 1. [Prerequisites](#prerequisites)
 2. [Project Setup](#project-setup)
-3. [Core Architecture](#core-architecture)
-4. [Polyfills and Web Compatibility](#polyfills-and-web-compatibility)
-5. [FPI Event System](#fpi-event-system)
-6. [Key Components](#key-components)
-7. [Development Guidelines](#development-guidelines)
+3. [Project Renaming](#project-renaming)
+4. [Core Architecture](#core-architecture)
+5. [Polyfills and Web Compatibility](#polyfills-and-web-compatibility)
+6. [FPI Event System](#fpi-event-system)
+7. [Key Components](#key-components)
+8. [Development Guidelines](#development-guidelines)
 
 ## Prerequisites
 
@@ -171,6 +172,38 @@ DOMAIN=your_platform_domain
    cd android && ./gradlew clean && cd ..
    yarn android
    ```
+
+## Project Renaming
+
+Use [react-native-rename](https://www.npmjs.com/package/react-native-rename) to rename your project:
+
+```bash
+# Stop all processes, then run:
+npx react-native-rename@latest "YourNewAppName"
+
+# Clean and rebuild:
+cd android && ./gradlew clean && cd ..
+cd ios && xcodebuild clean && cd ..
+yarn install && cd ios && pod install && cd ..
+```
+
+### Update Assets
+
+**Splash Screen (BootSplash):**
+
+- Replace `assets/bootsplash/logo.png` with your logo
+- Update `assets/bootsplash/logo@1.5x.png` and `logo@2x.png` for different densities
+
+**App Icons:**
+
+- **iOS:** Replace icons in `ios/FyndCommerceApp/Images.xcassets/AppIcon.appiconset/`
+- **Android:** Replace icons in `android/app/src/main/res/mipmap-*/`
+
+**Troubleshooting:**
+
+```bash
+npx react-native start --reset-cache
+```
 
 ## Core Architecture
 

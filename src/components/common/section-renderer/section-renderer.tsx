@@ -5,6 +5,7 @@ import {Loader} from '../../ui';
 import {useFpi} from '../../../shared/hooks/use-fpi';
 import {useSelector} from 'react-redux';
 import {Section} from '../../../app/types/page.type';
+import Logger from '../../../shared/utils/logger';
 
 export default function SectionsRenderer({sections}: {sections: Section[]}) {
   const {fpi} = useFpi();
@@ -95,7 +96,7 @@ export const SectionRenderer = ({section}: {section: Section}) => {
     if (lazyComponent) {
       setSectionComponent(() => lazyComponent);
     } else {
-      console.warn('Section not found:', section.name);
+      Logger.warn('SectionRenderer', 'Section not found:', section.name);
     }
   }, [section.name]);
 

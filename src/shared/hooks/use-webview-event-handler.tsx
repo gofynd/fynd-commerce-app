@@ -87,10 +87,10 @@ export const useWebViewEventHandler = () => {
       url: data.url,
     })
       .then(res => {
-        console.log(res);
+        Logger.info(TAG, 'Share event result:', res);
       })
       .catch(err => {
-        err && console.log(err);
+        err && Logger.error(TAG, 'Share event error:', err);
       });
   };
 
