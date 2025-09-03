@@ -99,7 +99,7 @@ Before running this project, make sure you have the following installed:
 ### 1. Clone the repository
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/gofynd/fynd-commerce-app.git
 cd fynd-commerce-app
 ```
 
@@ -107,6 +107,8 @@ cd fynd-commerce-app
 
 ```bash
 npm install
+# or
+yarn install
 ```
 
 ### 3. iOS Setup (macOS only)
@@ -127,10 +129,14 @@ APPLICATION_ID=your_application_id
 APPLICATION_TOKEN=your_application_token
 ```
 
+**Important**: Never commit your `.env` file to version control. It's already in `.gitignore`.
+
 ### 5. Start the Metro bundler
 
 ```bash
 npm start
+# or
+yarn start
 ```
 
 ### 6. Run the application
@@ -139,12 +145,16 @@ npm start
 
 ```bash
 npm run ios
+# or
+yarn ios
 ```
 
 #### For Android:
 
 ```bash
 npm run android
+# or
+yarn android
 ```
 
 ## 📁 Project Structure
@@ -193,15 +203,12 @@ src/
 │
 ├── sections/                     # Content sections
 │   ├── hero-image/               # Hero banner section
-│   ├── product-carousel/         # Product slider/carousel
-│   ├── testimonial/              # Testimonials
-│   └── features-grid/            # Feature list/grid
+│   └── index.tsx                 # Section registry
 │
 ├── graphql/                      # Global GraphQL setup
 │   └── queries/                  # GraphQL queries
 │
 ├── shared/                       # Shared non-UI logic
-│   ├── api/                      # API abstraction layer
 │   ├── hooks/                    # Reusable hooks
 │   ├── providers/                # App-level context providers
 │   └── utils/                    # Utility functions
@@ -267,12 +274,16 @@ Run the test suite:
 
 ```bash
 npm test
+# or
+yarn test
 ```
 
 Run tests with coverage:
 
 ```bash
 npm test -- --coverage
+# or
+yarn test --coverage
 ```
 
 ### E2E Tests with Maestro
@@ -282,9 +293,13 @@ The project includes Maestro for end-to-end testing:
 ```bash
 # Run Android E2E tests
 npm run test:android:prod
+# or
+yarn test:android:prod
 
 # Run iOS E2E tests
 npm run test:ios:prod
+# or
+yarn test:ios:prod
 ```
 
 ### Test Structure
@@ -303,15 +318,15 @@ __tests__/
 
 ## 📦 Available Scripts
 
-- `npm start` - Start the Metro bundler
-- `npm run ios` - Run the app on iOS simulator
-- `npm run android` - Run the app on Android emulator
-- `npm test` - Run the test suite
-- `npm run lint` - Run ESLint for code linting
-- `npm run prepare` - Setup Husky pre-commit hooks
-- `npm run lint-staged` - Run lint-staged for staged files
-- `npm run test:android:prod` - Run Maestro E2E tests on Android
-- `npm run test:ios:prod` - Run Maestro E2E tests on iOS
+- `npm start` / `yarn start` - Start the Metro bundler
+- `npm run ios` / `yarn ios` - Run the app on iOS simulator
+- `npm run android` / `yarn android` - Run the app on Android emulator
+- `npm test` / `yarn test` - Run the test suite
+- `npm run lint` / `yarn lint` - Run ESLint for code linting
+- `npm run prepare` / `yarn prepare` - Setup Husky pre-commit hooks
+- `npm run lint-staged` / `yarn lint-staged` - Run lint-staged for staged files
+- `npm run test:android:prod` / `yarn test:android:prod` - Run Maestro E2E tests on Android
+- `npm run test:ios:prod` / `yarn test:ios:prod` - Run Maestro E2E tests on iOS
 
 ## 🧪 Maestro E2E Testing
 
@@ -322,18 +337,14 @@ This project uses Maestro for end-to-end testing of the mobile application. Maes
 1. **Install Maestro**: Follow the [official installation guide](https://maestro.mobile.dev/getting-started/installing-maestro)
 
 2. **Environment Configuration**: Create a `.env` file in the root directory with test credentials:
+
    ```bash
    # Application Configuration
    APPLICATION_ID=your_application_id
    APPLICATION_TOKEN=your_application_token
    DOMAIN=your_domain
 
-   # Maestro Test Credentials
-   TEST_MOBILE_NUMBER=your_test_mobile_number
-   TEST_PASSWORD=your_test_password
-   TEST_EMAIL=your_test_email@example.com
-   TEST_USERNAME=your_test_username
-   TEST_DISPLAY_NAME=Your Test Name
+
    ```
 
 3. **Test Configuration**: See [Maestro Configuration](./maestro/README.md) for detailed setup instructions.
@@ -343,9 +354,13 @@ This project uses Maestro for end-to-end testing of the mobile application. Maes
 ```bash
 # Run Android E2E tests
 npm run test:android:prod
+# or
+yarn test:android:prod
 
 # Run iOS E2E tests
 npm run test:ios:prod
+# or
+yarn test:ios:prod
 
 # Or run directly with Maestro
 ./maestro/scripts/android.sh
@@ -355,6 +370,7 @@ npm run test:ios:prod
 ### Test Coverage
 
 The Maestro tests cover:
+
 - App launch and navigation
 - Authentication flow (login with mobile/email)
 - User account management

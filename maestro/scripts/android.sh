@@ -1,36 +1,11 @@
 #!/bin/bash
 
-set -e
-
-# Load environment variables from .env file
-if [ -f ".env" ]; then
-  echo "[INFO] 📄 Loading environment variables from .env file..."
-  set -a
-  source .env
-  set +a
-else
-  echo "[WARN] ⚠️  .env file not found. Please create one with TEST_MOBILE_NUMBER and TEST_PASSWORD"
-  echo "[INFO] 📝 Example .env file:"
-  echo "TEST_MOBILE_NUMBER=${TEST_MOBILE_NUMBER}"
-  echo "TEST_PASSWORD=${TEST_PASSWORD}"
-  echo "TEST_EMAIL=${TEST_EMAIL}"
-  echo "TEST_USERNAME=${TEST_USERNAME}"
-  echo "TEST_DISPLAY_NAME=${TEST_DISPLAY_NAME}"
-  exit 1
-fi
 
 
 
-# Validate required environment variables
-if [ -z "$TEST_MOBILE_NUMBER" ] || [ -z "$TEST_PASSWORD" ] || [ -z "$TEST_EMAIL" ] || [ -z "$TEST_USERNAME" ] || [ -z "$TEST_DISPLAY_NAME" ]; then
-  echo "[ERROR] ❌ Required environment variables must be set in .env file:"
-  echo "  - TEST_MOBILE_NUMBER"
-  echo "  - TEST_PASSWORD"
-  echo "  - TEST_EMAIL"
-  echo "  - TEST_USERNAME"
-  echo "  - TEST_DISPLAY_NAME"
-  exit 1
-fi
+
+
+
 
 HEADLESS=false  # Set to false if GUI needed
 
@@ -77,12 +52,7 @@ sleep 10
 echo "[INFO] 🧪 Running Maestro tests on Android device: $DEVICE_NAME"
 maestro --udid "$DEVICE_NAME" test maestro/maestro.yaml \
   -e PLATFORM=Android \
-  -e APP_ID=com.fyndcommerceapp \
-  -e TEST_MOBILE_NUMBER="$TEST_MOBILE_NUMBER" \
-  -e TEST_PASSWORD="$TEST_PASSWORD" \
-  -e TEST_EMAIL="$TEST_EMAIL" \
-  -e TEST_USERNAME="$TEST_USERNAME" \
-  -e TEST_DISPLAY_NAME="$TEST_DISPLAY_NAME"  
+  -e APP_ID=com.fyndcommerceapp  
 
 if [ "$EMULATOR_WAS_STARTED" = true ]; then
   echo "[INFO] 🧹 Stopping emulator that was started by the script..."

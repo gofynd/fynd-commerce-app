@@ -30,7 +30,7 @@ Before you begin, ensure you have the following installed:
 1. **Clone the repository**
 
    ```bash
-   git clone <repository-url>
+   git clone https://github.com/your-username/fynd-commerce-app.git
    cd fynd-commerce-app
    ```
 
@@ -51,7 +51,7 @@ Before you begin, ensure you have the following installed:
    cp .sampleenv .env
    ```
 
-   Edit the `.env` file with your actual values:
+   Edit the `.env` file with your actual values. The sample file includes comprehensive examples and documentation:
 
    ```bash
    # .env

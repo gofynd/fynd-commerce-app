@@ -1,40 +1,10 @@
 #!/bin/bash
 
-set -e
 
-# Load environment variables from .env file
-if [ -f ".env" ]; then
-  echo "[INFO] 📄 Loading environment variables from .env file..."
-  set -a
-  source .env
-  set +a
-else
-  echo "[WARN] ⚠️  .env file not found. Please create one with TEST_MOBILE_NUMBER and TEST_PASSWORD"
-  echo "[INFO] 📝 Example .env file:"
-  echo "TEST_MOBILE_NUMBER=${TEST_MOBILE_NUMBER}"
-  echo "TEST_PASSWORD=${TEST_PASSWORD}"
-  echo "TEST_EMAIL=${TEST_EMAIL}"
-  echo "TEST_USERNAME=${TEST_USERNAME}"
-  echo "TEST_DISPLAY_NAME=${TEST_DISPLAY_NAME}"
-  exit 1
-fi
 
-  echo "TEST_MOBILE_NUMBER=${TEST_MOBILE_NUMBER}"
-  echo "TEST_PASSWORD=${TEST_PASSWORD}"
-  echo "TEST_EMAIL=${TEST_EMAIL}"
-  echo "TEST_USERNAME=${TEST_USERNAME}"
-  echo "TEST_DISPLAY_NAME=${TEST_DISPLAY_NAME}"
 
-# Validate required environment variables
-if [ -z "$TEST_MOBILE_NUMBER" ] || [ -z "$TEST_PASSWORD" ] || [ -z "$TEST_EMAIL" ] || [ -z "$TEST_USERNAME" ] || [ -z "$TEST_DISPLAY_NAME" ]; then
-  echo "[ERROR] ❌ Required environment variables must be set in .env file:"
-  echo "  - TEST_MOBILE_NUMBER"
-  echo "  - TEST_PASSWORD"
-  echo "  - TEST_EMAIL"
-  echo "  - TEST_USERNAME"
-  echo "  - TEST_DISPLAY_NAME"
-  exit 1
-fi
+
+
 
 echo "[INFO] 🔧 Building iOS release build for simulator..."
 xcodebuild \
@@ -76,10 +46,6 @@ xcrun simctl launch booted $APP_ID
 echo "[INFO] 🧪 Running Maestro tests on iOS simulator: $DEVICE_ID"
 maestro --udid "$DEVICE_ID" test maestro/maestro.yaml \
   -e PLATFORM=iOS \
-  -e APP_ID=com.fyndcommerceapp \
-  -e TEST_MOBILE_NUMBER="$TEST_MOBILE_NUMBER" \
-  -e TEST_PASSWORD="$TEST_PASSWORD" \
-  -e TEST_EMAIL="$TEST_EMAIL" \
-  -e TEST_USERNAME="$TEST_USERNAME" \
-  -e TEST_DISPLAY_NAME="$TEST_DISPLAY_NAME"  
+  -e APP_ID=com.fyndcommerceapp 
+
 
